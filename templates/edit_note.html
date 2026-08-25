@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<div class="note-form-card">
+    <h1>Edit Note</h1>
+    <p class="note-form-subtitle">Update your note and save your changes.</p>
+
+    <form action="/notes/edit/{{ note.id }}" method="post">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" value="{{ note.title }}" placeholder="Give your note a title" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">Choose a category</option>
+                <option value="Physics" {% if note.category=="Physics" %}selected{% endif %}>Physics</option>
+                <option value="Mathematics" {% if note.category=="Mathematics" %}selected{% endif %}>Mathematics</option>
+                <option value="Programming" {% if note.category=="Programming" %}selected{% endif %}>Programming</option>
+                <option value="Study" {% if note.category=="Study" %}selected{% endif %}>Study</option>
+                <option value="Other" {% if note.category=="Other" %}selected{% endif %}>Other</option>
+            </select>
+
+        </div>
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" placeholder="Start writing your note...">{{ note.content }}</textarea>
+        </div>
+        <div class="note-actions">
+            <a href="/" class="cancel-button">Cancel</a>
+            <button type="submit">Save Changes</button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

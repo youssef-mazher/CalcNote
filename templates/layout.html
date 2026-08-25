@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+    <title>CalcNote</title>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">CalcNote</a>
+
+        <div class="nav-links">
+
+            {% if session.get("user_id") %}
+
+                <a href="/">Notes</a>
+                <a href="/calculator">Calculator</a>
+                <a href="/physics">Physics</a>
+                <a href="/logout">Logout</a>
+
+            {% else %}
+
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="flash-container">
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    <!-- Main content -->
+
+    <main class="container">
+
+        {% block main %}{% endblock %}
+
+    </main>
+        {% block scripts  %}{% endblock %}
+
+</body>
+
+</html>

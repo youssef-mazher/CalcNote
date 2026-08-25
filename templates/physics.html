@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Physics
+{% endblock %}
+
+{% block main %}
+
+<div class="physics-page">
+
+    <div class="physics-header">
+        <h1>Physics Calculator</h1>
+        <p>Quick formulas to make your calculations easier.</p>
+    </div>
+
+    <div id="physics-form" class="physics-form"></div>
+
+
+    <div class="cards">
+
+        <div class="physics-card speed">
+            <h3 class="title">Speed</h3>
+            <p class="formula">v = d / t</p>
+
+            <button class="calculate-button"
+                    data-calculator="speed">
+                Open Calculator
+
+            </button>
+        </div>
+
+        <div class="physics-card force">
+            <h3 class="title">Force</h3>
+            <p class="formula">F = ma</p>
+
+            <button class="calculate-button"
+                    data-calculator="force">
+                Open Calculator
+            </button>
+        </div>
+
+        <div class="physics-card density">
+            <h3 class="title">Density</h3>
+            <p class="formula">ρ = m / V</p>
+
+            <button class="calculate-button"
+                    data-calculator="density">
+                Open Calculator
+            </button>
+        </div>
+
+        <div class="physics-card kinetic">
+            <h3 class="title">Kinetic Energy</h3>
+            <p class="formula">KE = ½mv²</p>
+
+            <button class="calculate-button"
+                    data-calculator="kinetic-energy">
+                Open Calculator
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/physics.js"></script>
+{% endblock %}

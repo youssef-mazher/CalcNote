@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<div class="auth-card">
+
+    <h1>Welcome Back</h1>
+    <p>Login to your CalcNote account</p>
+
+    <form action="/login" method="post">
+
+        <input autocomplete="off" name="username" placeholder="Username"type="text">
+        <input name="password" placeholder="Password" type="password">
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="/register">Register</a>
+    </p>
+
+</div>
+
+{% endblock %}

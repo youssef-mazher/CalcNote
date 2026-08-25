@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<div class="calculator-page">
+
+    <div class="calculator-header">
+        <span class="calculator-badge">CALCULATOR</span>
+        <h1>Calculate with CalcNote</h1>
+        <p>Simple, fast, and ready to save your calculations.</p>
+    </div>
+
+    <div class="calculator-layout">
+        <!-- Calculator -->
+        <div class="calculator-card">
+            <div class="calculator-screen">
+                <div id="previous-display" class="previous-display"></div>
+                <div id="display" class="calculator-display" aria-live="polite">0</div>
+            </div>
+            <div class="calculator-buttons">
+                <button class="calculator-button function" data-action="clear">AC</button>
+                <button class="calculator-button function" data-value="(">(</button>
+                <button class="calculator-button function" data-value=")">)</button>
+                <button class="calculator-button operator" data-value="/">÷</button>
+                <button class="calculator-button" data-value="7">7</button>
+                <button class="calculator-button" data-value="8">8</button>
+                <button class="calculator-button" data-value="9">9</button>
+                <button class="calculator-button operator" data-value="*">×</button>
+                <button class="calculator-button" data-value="4">4</button>
+                <button class="calculator-button" data-value="5">5</button>
+                <button class="calculator-button" data-value="6">6</button>
+                <button class="calculator-button operator" data-value="-">−</button>
+                <button class="calculator-button" data-value="1">1</button>
+                <button class="calculator-button" data-value="2">2</button>
+                <button class="calculator-button" data-value="3">3</button>
+                <button class="calculator-button operator" data-value="+">+</button>
+                <button class="calculator-button zero" data-value="0">0</button>
+                <button class="calculator-button" data-value=".">.</button>
+                <button class="calculator-button function" data-action="backspace">⌫</button>
+                <button class="calculator-button equals" data-action="calculate">=</button>
+            </div>
+        </div>
+
+        <!-- Side panel -->
+        <div class="calculator-info">
+            <div class="calculator-info-card">
+                <div class="info-icon">✦</div>
+                <h2>CalcNote</h2>
+                <p>
+                    Calculate your result and save important calculations
+                    directly into your notes.
+                </p>
+            </div>
+
+            <div class="calculator-info-card small">
+                <h3>Quick Operations</h3>
+                <div class="operation-list">
+
+                    <span>+</span>
+                    <span>Addition</span>
+
+                    <span>−</span>
+                    <span>Subtraction</span>
+
+                    <span>×</span>
+                    <span>Multiplication</span>
+
+                    <span>÷</span>
+                    <span>Division</span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='calculator.js') }}"></script>
+
+{% endblock %}

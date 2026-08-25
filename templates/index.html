@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<div class="notes-header">
+    <div>
+        <h1>My Notes</h1>
+        <p>Keep your ideas organized.</p>
+    </div>
+    <a href="/notes/create" class="new-note-button">+ New Note</a>
+</div>
+<div class="notes-grid">
+
+    {% for note in notes %}
+
+        <div class="note-card">
+            <span class="note-category">{{ note.category or "General" }}</span>
+            <h2>{{ note.title }}</h2>
+            <p>{{ note.content }}</p>
+
+            <div class="note-footer">
+                <small>{{ note.updated_at }}</small>
+                <div>
+                    <a href="/notes/edit/{{ note.id }}">Edit</a>
+                    <form action="/notes/delete/{{ note.id }}" method="post" class="delete-form">
+                        <button type="submit" class="delete-button"
+                        onclick="return confirm('Are you sure you want to delete this note?');">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="empty-notes">
+            <div class="empty-icon">📝</div>
+            <h2>No notes yet</h2>
+            <p>Create your first note to get started.</p>
+            <a href="/notes/create" class="new-note-button">+ Create Note</a>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

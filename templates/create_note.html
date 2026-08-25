@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<div class="note-form-card">
+    
+    <h1>New Note</h1>
+    <p class="note-form-subtitle"> Write down an idea, formula, or anything you want to remember.</p>
+
+    <form action="/notes/create" method="post">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" placeholder="Give your note a title"autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">Choose a category</option>
+                <option value="Physics">Physics</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Programming">Programming</option>
+                <option value="Study">Study</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" placeholder="Start writing your note..."></textarea>
+        </div>
+
+        <div class="note-actions">
+            <a href="/" class="cancel-button">Cancel</a>
+            <button type="submit">Save Note</button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
