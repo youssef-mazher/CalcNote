@@ -181,7 +181,7 @@ Make sure you have:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/CalcNote.git
+git clone https://github.com/youssef-mazher/CalcNote.git
 cd CalcNote
 ```
 
@@ -254,7 +254,7 @@ Building CalcNote also gave me experience moving from individual programming exe
 
 ## 🎥 CS50x Video Demo
 
-**Video Demo:** _Add your YouTube link here_
+**Video Demo:** _[Youtube Video](https://youtu.be/65QfKFIqwpM)_
 
 The video demonstrates the main functionality of CalcNote, including authentication, note management, the general calculator, and the physics tools.
 
